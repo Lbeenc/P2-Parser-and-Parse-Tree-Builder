@@ -32,7 +32,7 @@ static void advance() {
     tk = scanner();
 }
 
-static [[noreturn]] void parseError(const std::string &msg) {
+[[noreturn]] static void parseError(const std::string &msg) {
     std::cerr << "SYNTAX ERROR at line " << tk.line
               << ": " << msg << " (got token '" << tk.instance << "')\n";
     std::exit(EXIT_FAILURE);

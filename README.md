@@ -13,10 +13,10 @@ Input program:
 
 ```
 program
-  var x : 5 ;
+  var id_x : 5 ;
 start
-  read x ;
-  if [ x > 3 ] then print x * 2 ;
+  read id_x ;
+  if [ id_x > 3 ] then print id_x * 2 ;
 trats
 exit
 ```
@@ -25,12 +25,13 @@ The parser prints the tree in preorder, indented by depth, one node per line, wi
 stored at each node. The output looks like this:
 
 ```
-<program>
-  <vars> (KW_tk,'var') (IDENT_tk,'x') (NUM_tk,'5')
-  <block>
-    <stats>
-      <stat>
-        <in> (IDENT_tk,'x')
+program (Keyword,'program') (Keyword,'exit')
+  vars (Keyword,'var') (Identifier,'id_x') (OperatorOrDelimiter,':') (Number,'5') (OperatorOrDelimiter,';')
+    vars
+  block (Keyword,'start') (Keyword,'trats')
+    stats
+      stat
+        in (Keyword,'read') (Identifier,'id_x') (OperatorOrDelimiter,';')
       ...
 ```
 
